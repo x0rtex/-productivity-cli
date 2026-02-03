@@ -2,7 +2,7 @@
 
 import click
 
-from .commands import task_command
+from .commands import note_command, task_command
 from .db import init_db
 
 
@@ -33,6 +33,11 @@ def note() -> None:
     pass
 
 
+note.add_command(note_command.add)
+note.add_command(note_command.edit)
+note.add_command(note_command.list_notes)
+note.add_command(note_command.info)
+note.add_command(note_command.delete)
 cli.add_command(note)
 
 
