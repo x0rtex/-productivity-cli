@@ -4,11 +4,11 @@ from datetime import date, datetime
 
 import click
 
-from dobrydo.db.db import get_session
+from dobrydo.db import get_session
 from dobrydo.models.task import Task
 
 
-def validate_due_date(
+def _validate_due_date(
     _ctx: click.Context, _param: click.Parameter, date_str: str | None
 ) -> date | None:
     """Validate and parse due date from DD/MM/YYYY format."""
@@ -23,7 +23,7 @@ def validate_due_date(
 @click.command()
 @click.argument("title")
 @click.option("--content", "--c", help="Task content")
-@click.option("--duedate", "--d", help="Task due date (DD/MM/YYYY)", callback=validate_due_date)
+@click.option("--duedate", "--d", help="Task due date (DD/MM/YYYY)", callback=_validate_due_date)
 @click.option("--tags", "--t", help="Tags related to task", multiple=True)
 def add(title: str, content: str | None, duedate: date | None, tags: tuple[str]) -> None:
     """Add a new task."""
@@ -44,7 +44,7 @@ def add(title: str, content: str | None, duedate: date | None, tags: tuple[str])
 @click.argument("id", type=int)
 @click.option("--title", "--ti", help="Task title")
 @click.option("--content", "--c", help="Task content")
-@click.option("--duedate", "--d", help="Task due date (DD/MM/YYYY)", callback=validate_due_date)
+@click.option("--duedate", "--d", help="Task due date (DD/MM/YYYY)", callback=_validate_due_date)
 @click.option("--tags", "--t", help="Tags related to task", multiple=True)
 def edit(
     id: int, title: str | None, content: str | None, duedate: date | None, tags: tuple[str]
@@ -58,13 +58,13 @@ def edit(
             return
 
         if title:
-            task.title = title
+            task.title: str = title
         if content:
-            task.content = content
+            task.content: str = content
         if duedate:
-            task.due_date = duedate
+            task.due_date: date = duedate
         if tags:
-            task.tags = list(tags)
+            task.tags: list[str] = list(tags)
 
         click.echo(f"Edited task: {task.title} (ID: {task.id})")
 

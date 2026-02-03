@@ -1,8 +1,8 @@
 """Task model for DobryDo."""
 
-from datetime import datetime, date
+from datetime import date, datetime
 
-from sqlalchemy import String, Date, DateTime, JSON
+from sqlalchemy import JSON, Date, DateTime, String
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.util.typing import Self
 
